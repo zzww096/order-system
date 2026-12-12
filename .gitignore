@@ -1,0 +1,12 @@
+dist/
+*.exe
+order-server-linux-*
+config.yaml
+data.json
+tsnet-state/
+cloudflared
+cloudflared.exe
+libcloudflared.so
+.gradle/
+build/
+local.properties
