@@ -1,0 +1,11 @@
+# order-server 配置示例，复制为 config.yaml 后修改
+hostname: order-server-pc        # tsnet 节点名（手机备后端用 order-server-phone）
+port: 8080
+role: primary                    # primary 主后端 | standby 备后端（备机拒绝写订单）
+api_key: change-me               # 必改！骑手端请求头 X-Api-Key
+tsnet_enabled: true
+tsnet_auth_key:                  # Tailscale 后台生成的 AuthKey，留空则只本地监听
+cloudflare_token:                # Named Tunnel token，留空不启动；需同目录放 cloudflared
+switch_strategy: auto            # auto | tsnet | cloudflare（骑手端选通道策略下发参考）
+latency_threshold_ms: 600        # 直连10-30ms，DERP中继150-300ms继续用，超600才切Cloudflare(~500ms)
+data_file: data.json
